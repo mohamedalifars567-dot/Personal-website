@@ -1,58 +1,198 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>صفحة بسيطة بـ Tailwind</title>
-  <!-- تضمين Tailwind CSS عبر CDN -->
+  <title>الملف الشخصي | مصمم ومطور ويب</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- خط Tajawal للغة العربية -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Tajawal', sans-serif; }
+  </style>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans antialiased selection:bg-blue-500 selection:text-white">
+<body class="bg-slate-900 text-slate-100 antialiased selection:bg-blue-500 selection:text-white">
 
   <!-- شريط الملاحة Navbar -->
-  <nav class="bg-white shadow-md sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-      <a href="#" class="text-2xl font-bold text-blue-600 hover:text-blue-700 transition">موقعي</a>
-      <ul class="flex space-x-6 space-x-reverse font-medium">
-        <li>
-          <a href="#home" class="hover:text-blue-600 transition">الرئيسية</a>
-        </li>
-        <li>
-          <a href="#about" class="hover:text-blue-600 transition">من نحن</a>
-        </li>
+  <nav class="bg-slate-900/80 backdrop-blur-md shadow-lg fixed w-full top-0 z-50 border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#" class="text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">
+        محمد علي الفارس<span class="text-blue-500">.</span>
+      </a>
+      <ul class="hidden md:flex space-x-8 space-x-reverse font-medium text-slate-300">
+        <li><a href="#home" class="hover:text-blue-400 transition">الرئيسية</a></li>
+        <li><a href="#about" class="hover:text-blue-400 transition">من أنا</a></li>
+        <li><a href="#services" class="hover:text-blue-400 transition">الخدمات</a></li>
+        <li><a href="#projects" class="hover:text-blue-400 transition">الأعمال</a></li>
+        <li><a href="#contact" class="hover:text-blue-400 transition">تواصل معي</a></li>
       </ul>
+      <a href="#contact" class="hidden md:inline-block bg-gradient-to-r from-blue-600 to-blue-500 text-white px-5 py-2.5 rounded-full font-semibold shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 transition transform active:scale-95">
+        توظيف
+      </a>
     </div>
   </nav>
 
-  <!-- القسم الرئيسي Home -->
-  <section id="home" class="min-h-[80vh] flex items-center justify-center text-center px-4 bg-gradient-to-b from-blue-50 to-gray-50">
-    <div class="max-w-2xl">
-      <h1 class="text-4xl sm:text-6xl font-extrabold text-gray-900 mb-6 leading-tight">
-        مرحباً بك في موقعنا
+  <!-- القسم الرئيسي Hero Section -->
+  <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-6 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-block mb-4 px-4 py-1.5 bg-blue-500/10 border border-blue-500/20 rounded-full text-blue-400 text-sm font-semibold">
+        متاح للأعمال الحرّة والمشاريع الجديدة ✨
+      </div>
+      <h1 class="text-4xl sm:text-6xl font-extrabold text-white mb-6 leading-tight">
+        أصمم وأطور <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-teal-400 to-emerald-400">تجارب رقمية</span> استثنائية
       </h1>
-      <p class="text-lg text-gray-600 mb-8 leading-relaxed">
-        تصميم واجهات حديثة وسريعة باستخدام Tailwind CSS للحصول على تجربة مستخدم سلسة وممتازة.
+      <p class="text-lg sm:text-xl text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+        مطور واجهات أساعد الشركات والأفراد على تحويل أفكارهم إلى مواقع ويب سريعة، حديثة، ومتجاوبة تماماً مع جميع الأجهزة.
       </p>
-      <a href="#about" class="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold shadow-lg hover:bg-blue-700 hover:shadow-xl transition transform active:scale-95">
-        اكتشف المزيد
-      </a>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <a href="#projects" class="w-full sm:w-auto bg-blue-600 text-white px-8 py-3.5 rounded-xl font-semibold shadow-lg shadow-blue-600/30 hover:bg-blue-500 transition transform hover:-translate-y-0.5">
+          استعراض الأعمال
+        </a>
+        <a href="#contact" class="w-full sm:w-auto bg-slate-800 text-slate-200 border border-slate-700 px-8 py-3.5 rounded-xl font-semibold hover:bg-slate-700 hover:text-white transition">
+          تواصل معي
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- قسم من نحن About -->
-  <section id="about" class="py-20 bg-white">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-      <h2 class="text-3xl font-bold text-gray-900 mb-6">من نحن</h2>
-      <p class="text-gray-600 leading-relaxed text-lg max-w-2xl mx-auto">
-        نحن فريق يهتم بتقديم أفضل الحلول البرمجية وتصميم واجهات المستخدم الأنيقة. نهدف إلى تبسيط تجربة تطوير الويب واستخدام أحدث التقنيات المتاحة.
-      </p>
+  <!-- قسم من أنا About -->
+  <section id="about" class="py-24 bg-slate-900 border-t border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      <div class="relative">
+        <div class="w-full h-80 bg-gradient-to-tr from-blue-600 to-emerald-400 rounded-2xl rotate-3 absolute inset-0 blur-lg opacity-30"></div>
+        <div class="relative bg-slate-800 border border-slate-700 p-8 rounded-2xl shadow-xl">
+          <h3 class="text-xl font-bold text-white mb-4">المهارات التقنية</h3>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span>Tailwind CSS / HTML / CSS</span>
+                <span class="text-blue-400">95%</span>
+              </div>
+              <div class="w-full bg-slate-700 h-2 rounded-full overflow-hidden">
+                <div class="bg-blue-500 h-full w-[95%]"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span>JavaScript / TypeScript</span>
+                <span class="text-blue-400">85%</span>
+              </div>
+              <div class="w-full bg-slate-700 h-2 rounded-full overflow-hidden">
+                <div class="bg-blue-500 h-full w-[85%]"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-sm mb-1">
+                <span>React / Next.js</span>
+                <span class="text-blue-400">80%</span>
+              </div>
+              <div class="w-full bg-slate-700 h-2 rounded-full overflow-hidden">
+                <div class="bg-blue-500 h-full w-[80%]"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div>
+        <h2 class="text-3xl font-bold text-white mb-6">من أنا؟</h2>
+        <p class="text-slate-300 leading-relaxed mb-6">
+          أنا مطور واجهات شغوف ببناء منصات ويب تمزج بين الأداء العالي والتصميم الجذاب. أركز على كتابة كود نظيف وقابل للتوسع باستخدام أحدث الأطر مثل Tailwind CSS و React.
+        </p>
+        <p class="text-slate-400 leading-relaxed">
+          هدف دائمًا هو تقديم حلول تزيد من معدل التحويل وتوفر تجربة مستخدم بسيطة وممتعة.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم الخدمات Services -->
+  <section id="services" class="py-24 bg-slate-800/50">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold text-white mb-4">الخدمات التي أقدمها</h2>
+        <p class="text-slate-400">حلول متكاملة لبناء وتطوير تواجدك الرقمي</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:border-blue-500/50 transition">
+          <div class="w-12 h-12 bg-blue-500/10 text-blue-400 rounded-xl flex items-center justify-center mb-6 text-2xl font-bold">💻</div>
+          <h3 class="text-xl font-bold text-white mb-3">تطوير المواقع</h3>
+          <p class="text-slate-400 leading-relaxed text-sm">بناء مواقع متكاملة، سريعة، ومستجيبة للشاشات المختلفة مع الالتزام بمعايير الويب الحديثة.</p>
+        </div>
+
+        <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:border-blue-500/50 transition">
+          <div class="w-12 h-12 bg-emerald-500/10 text-emerald-400 rounded-xl flex items-center justify-center mb-6 text-2xl font-bold">🎨</div>
+          <h3 class="text-xl font-bold text-white mb-3">تصميم واجهات المستخدم</h3>
+          <p class="text-slate-400 leading-relaxed text-sm">تحويل الأفكار إلى تصاميم تفاعلية وجذابة تهتم بأدق التفاصيل وتحسن تجربة المستخدم.</p>
+        </div>
+
+        <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 hover:border-blue-500/50 transition">
+          <div class="w-12 h-12 bg-teal-500/10 text-teal-400 rounded-xl flex items-center justify-center mb-6 text-2xl font-bold">⚡</div>
+          <h3 class="text-xl font-bold text-white mb-3">تحسين الأداء و SEO</h3>
+          <p class="text-slate-400 leading-relaxed text-sm">تسريع المواقع الحالية وتهيئتها لمحركات البحث لضمان الوصول لأكبر عدد من الزوار.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم الأعمال Projects -->
+  <section id="projects" class="py-24 bg-slate-900">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold text-white mb-4">أحدث المشاريع</h2>
+        <p class="text-slate-400">نماذج من الأعمال التي قمت بتنفيذها مؤخراً</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 group">
+          <div class="h-48 bg-slate-700 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-60"></div>
+            <span class="absolute bottom-4 right-4 text-xs font-semibold bg-blue-600 text-white px-3 py-1 rounded-full">تطبيق ويب</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-blue-400 transition">منصة إدارة المهام</h3>
+            <p class="text-slate-400 text-sm mb-4">لوحة تحكم تفاعلية لإدارة المشاريع ومتابعة فرق العمل بسهولة وسرعة.</p>
+            <a href="#" class="text-blue-400 text-sm font-semibold hover:underline inline-flex items-center gap-1">معاينة المشروع &larr;</a>
+          </div>
+        </div>
+
+        <div class="bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 group">
+          <div class="h-48 bg-slate-700 relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-60"></div>
+            <span class="absolute bottom-4 right-4 text-xs font-semibold bg-emerald-600 text-white px-3 py-1 rounded-full">متجر إلكتروني</span>
+          </div>
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-emerald-400 transition">متجر منتجات رقمية</h3>
+            <p class="text-slate-400 text-sm mb-4">تصميم واجهة متجر متكاملة تدعم السلة والبوابات الإلكترونية بنظام مظلم عصري.</p>
+            <a href="#" class="text-emerald-400 text-sm font-semibold hover:underline inline-flex items-center gap-1">معاينة المشروع &larr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم التواصل Contact -->
+  <section id="contact" class="py-24 bg-slate-800/30 border-t border-slate-800">
+    <div class="max-w-3xl mx-auto px-6 text-center">
+      <h2 class="text-3xl font-bold text-white mb-4">هل لديك مشروع في ذهنك؟</h2>
+      <p class="text-slate-400 mb-8">أنا جاهز للمساعدة في تحويل فكرتك إلى واقع. أرسل لي رسالة وسأرد عليك في أقرب وقت.</p>
+      
+      <form class="space-y-4 text-right">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <input type="text" placeholder="الاسم" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition" />
+          <input type="email" placeholder="البريد الإلكتروني" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition" />
+        </div>
+        <textarea rows="4" placeholder="تفاصيل الرسالة..." class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 transition"></textarea>
+        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-3.5 rounded-xl shadow-lg shadow-blue-600/30 transition">إرسال الرسالة</button>
+      </form>
     </div>
   </section>
 
   <!-- التذييل Footer -->
-  <footer class="bg-gray-900 text-gray-400 py-6 text-center text-sm border-t border-gray-800">
-    <p>© 2026 جميع الحقوق محفوظة.</p>
+  <footer class="bg-slate-900 border-t border-slate-800 py-8 text-center text-slate-500 text-sm">
+    <p>© 2026 جميع الحقوق محفوظة | صُمم بـ Tailwind CSS</p>
   </footer>
 
 </body>
-</html>
+</html> 
